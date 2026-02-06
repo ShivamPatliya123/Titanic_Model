@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Titanic Survival Prediction</title>
+    <style>
+        body { font-family: Arial; background: #f2f2f2; }
+        .box {
+            width: 400px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+        }
+        h2 { text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>🚢 Titanic Survival Prediction</h2>
+
+    <form method="POST">
+        <input type="number" name="Pclass" placeholder="Passenger Class (1/2/3)" required>
+
+        <select name="Sex">
+            <option value="0">Male</option>
+            <option value="1">Female</option>
+        </select>
+
+        <input type="number" step="0.1" name="Age" placeholder="Age" required>
+        <input type="number" name="SibSp" placeholder="Siblings/Spouse" required>
+        <input type="number" name="Parch" placeholder="Parents/Children" required>
+        <!-- <input type="number" step="0.01" name="Fare" placeholder="Fare" required> -->
+
+        <select name="Embarked">
+            <option value="0">Southampton (S)</option>
+            <option value="1">Cherbourg (C)</option>
+            <option value="2">Queenstown (Q)</option>
+        </select>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if Prediction %}
+        <h3 style="text-align:center;">Result: {{ Prediction }}</h3>
+    {% endif %}
+</div>
+
+</body>
+</html>
